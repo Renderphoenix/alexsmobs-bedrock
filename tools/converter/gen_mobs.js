@@ -159,7 +159,8 @@ function behavior(e, s, kind, info) {
   const a = e.attrs || {};
   const health = Math.max(1, Math.round(a.health || 10));
   const speed = +(a.speed || 0.25).toFixed(3);
-  const damage = a.damage ? Math.max(1, Math.round(a.damage)) : 0;
+  // s.damage: for mobs whose Java damage is hard-coded in a goal instead of the ATTACK_DAMAGE attribute
+  const damage = a.damage ? Math.max(1, Math.round(a.damage)) : s.damage ? Math.max(1, Math.round(s.damage)) : 0;
   const temper = s.temper || (e.category === 'MONSTER' ? 'hostile' : damage ? 'neutral' : 'passive');
   const hostile = temper === 'hostile';
   const fam = [id, NS, 'mob'];

@@ -4,6 +4,7 @@
 //  temper: passive | neutral | hostile | predator (hunts prey, neutral to players) | skittish
 //  player: true -> hunts players
 //  prey:   Bedrock families it hunts
+//  damage: melee damage when the Java mob has no ATTACK_DAMAGE attribute (damage dealt inside a goal)
 //  tex:    base texture (relative to textures/entity, no .png); variants: [...]; glow: overlay texture
 //  states: { sleep: 'tex', angry: 'tex' } texture swaps
 //  model:  [model class simple name, ...] extra; baby: baby model; parts: multipart chain
@@ -11,7 +12,8 @@
 const V = 'villager';
 module.exports = {
   alligator_snapping_turtle: { kind: 'semi', temper: 'neutral', prey: ['fish', 'cod', 'salmon', 'tropicalfish'], tex: 'alligator_snapping_turtle', glow: null, moss: 'alligator_snapping_turtle_moss' },
-  anaconda: { kind: 'semi', temper: 'predator', player: false, prey: ['chicken', 'rabbit', 'pig', 'sheep', 'fox', 'capuchin_monkey', 'jerboa'], variants: ['anaconda', 'anaconda_yellow'], parts: { entity: 'anaconda_part', count: 7, spacing: 0.7, wave: { amp: 0.34, freq: 0.34 }, segs: [{ model: 'ModelAnaconda', sw: 2 }, { model: 'ModelAnaconda', sw: 3 }, { model: 'ModelAnaconda', sw: 4 }], skin: true } },
+  // Java has no ATTACK_DAMAGE: EntityAnaconda strangles its target for max(4, maxHealth/4) every second
+  anaconda: { kind: 'semi', temper: 'predator', player: false, damage: 4, prey: ['chicken', 'rabbit', 'pig', 'sheep', 'fox', 'capuchin_monkey', 'jerboa'], variants: ['anaconda', 'anaconda_yellow'], parts: { entity: 'anaconda_part', count: 7, spacing: 0.7, wave: { amp: 0.34, freq: 0.34 }, segs: [{ model: 'ModelAnaconda', sw: 2 }, { model: 'ModelAnaconda', sw: 3 }, { model: 'ModelAnaconda', sw: 4 }], skin: true } },
   anteater: { kind: 'land', temper: 'neutral', prey: ['leafcutter_ant'], variants: ['anteater'] },
   bald_eagle: { kind: 'flyer', temper: 'predator', prey: ['rabbit', 'jerboa', 'fish', 'cod', 'salmon', 'chicken'], tex: 'bald_eagle' },
   banana_slug: { kind: 'land', temper: 'passive', variants: ['banana_slug/banana_slug_0', 'banana_slug/banana_slug_1', 'banana_slug/banana_slug_2', 'banana_slug/banana_slug_3'] },

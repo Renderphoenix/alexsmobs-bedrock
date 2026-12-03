@@ -34,6 +34,10 @@
         "minecraft:behavior.follow_parent": {
           "priority": 5,
           "speed_multiplier": 1.1
+        },
+        "minecraft:behavior.panic": {
+          "priority": 1,
+          "speed_multiplier": 1.4
         }
       },
       "alexsmobs:adult": {
@@ -55,6 +59,12 @@
         "minecraft:behavior.breed": {
           "priority": 3,
           "speed_multiplier": 1
+        },
+        "minecraft:behavior.melee_attack": {
+          "priority": 3,
+          "speed_multiplier": 1.25,
+          "track_target": true,
+          "reach_multiplier": 1.5
         }
       },
       "alexsmobs:phase_water": {
@@ -125,6 +135,9 @@
       },
       "minecraft:movement": {
         "value": 0.15
+      },
+      "minecraft:attack": {
+        "damage": 4
       },
       "minecraft:physics": {},
       "minecraft:pushable": {
@@ -212,9 +225,273 @@
         "search_count": 1,
         "goal_radius": 0.1
       },
-      "minecraft:behavior.panic": {
-        "priority": 1,
-        "speed_multiplier": 1.5
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 24,
+        "must_see_forget_duration": 10,
+        "attack_interval": 20,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "chicken"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "rabbit"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "pig"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "sheep"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "fox"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "capuchin_monkey"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "jerboa"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "cat"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "cow"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "donkey"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "horse"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "llama"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "mule"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "mooshroom"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "ocelot"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "panda"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "parrot"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "strider"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "trader_llama"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "wolf"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "crow"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "emu"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "gazelle"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "mungus"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "platypus"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "roadrunner"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "seal"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "shoebill"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "tasmanian_devil"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "goat"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "toucan"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "maned_wolf"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "frog"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "blue_jay"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "villager_v2"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "wandering_trader"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "kangaroo"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "crocodile"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "snow_leopard"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "moose"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "gelada_monkey"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "terrapin"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "dolphin"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "catfish"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "flying_fish"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "devils_hole_pupfish"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "caiman"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "triops"
+                }
+              ]
+            },
+            "max_dist": 16
+          }
+        ]
+      },
+      "minecraft:on_target_acquired": {
+        "event": "alexsmobs:angry",
+        "target": "self"
+      },
+      "minecraft:on_target_escape": {
+        "event": "alexsmobs:calm",
+        "target": "self"
       },
       "minecraft:healable": {
         "force_use": true,
@@ -241,6 +518,16 @@
       }
     },
     "events": {
+      "alexsmobs:angry": {
+        "set_property": {
+          "alexsmobs:angry": true
+        }
+      },
+      "alexsmobs:calm": {
+        "set_property": {
+          "alexsmobs:angry": false
+        }
+      },
       "alexsmobs:phase_land": {
         "sequence": [
           {
