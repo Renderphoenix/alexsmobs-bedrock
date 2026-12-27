@@ -157,7 +157,8 @@ world.afterEvents.entitySpawn.subscribe(({ entity }) => {
 world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) => {
   if (!hurtEntity || !PART_TYPES.has(hurtEntity.typeId)) return;
   try { hurtEntity.getComponent("minecraft:health")?.resetToMaxValue(); } catch {}
-  const head = world.getEntity(hurtEntity.getDynamicProperty("am:head"));
+  const headId = hurtEntity.getDynamicProperty("am:head");
+  const head = headId && world.getEntity(headId);
   if (!valid(head) || damage <= 0) return;
   try {
     const opts = { cause: damageSource.cause };
@@ -181,14 +182,23 @@ world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
   if (!bucket || !held || held.typeId !== "minecraft:water_bucket") return;
   system.run(() => {
     try {
+      if (!valid(target)) return;
+      const filled = new ItemStack(bucket, 1);
+      if (target.nameTag) filled.nameTag = target.nameTag;
       const inv = player.getComponent("minecraft:inventory").container;
-      inv.setItem(player.selectedSlotIndex, new ItemStack(bucket, 1));
+      if (isCreative(player)) {
+        // creative keeps the water bucket, like vanilla
+        const left = inv.addItem(filled);
+        if (left) player.dimension.spawnItem(left, player.location);
+      } else inv.setItem(player.selectedSlotIndex, filled);
+      snd(target.dimension, "bucket.fill_fish", target.location);
       target.remove();
     } catch {}
   });
 });
 
 // ------------------------------------------------------------ helpers
+const isCreative = (player) => String(player.getGameMode()).toLowerCase() === "creative";
 const snd = (dim, id, loc) => {
   try { dim.playSound(id, loc); return; } catch {}
   try { dim.runCommand("playsound " + id + " @a " + loc.x + " " + loc.y + " " + loc.z); } catch {}
@@ -252,6 +262,7 @@ system.runInterval(() => {
 // ------------------------------------------------------------ item abilities
 const wearDown = (player, slot) => {
   try {
+    if (isCreative(player)) return;
     const inv = player.getComponent("minecraft:inventory").container;
     const item = inv.getItem(slot);
     const dur = item && item.getComponent("minecraft:durability");
@@ -329,7 +340,7 @@ const jukeboxes = new Map(); // "dim|x|y|z" -> { dim, x, y, z, until }
 const isDisc = (id) => /music_disc|record/.test(id || "");
 const spendOne = (player) => {
   try {
-    if (String(player.getGameMode()).toLowerCase() === "creative") return;
+    if (isCreative(player)) return;
     const slot = player.getComponent("minecraft:inventory").container.getSlot(player.selectedSlotIndex);
     if (slot.amount > 1) slot.amount -= 1; else slot.setItem(undefined);
   } catch {}

@@ -6,10 +6,12 @@ const C = require('./config');
 const U = require('./util');
 
 const NS = C.NS;
+const NAMES = { emu_egg: 'Emu Egg', cockroach_ootheca: 'Cockroach Ootheca' };
 
 function generateThrown(ctx) {
   for (const [item, t] of Object.entries(ctx.thrown)) {
     const id = `${NS}:${item}_projectile`;
+    ctx.lang.push(`entity.${id}.name=${NAMES[item] || U.title(item)}`);
     U.writeJson(path.join(C.BP, 'entities', NS, `${item}_projectile.json`), {
       format_version: '1.21.50',
       'minecraft:entity': {

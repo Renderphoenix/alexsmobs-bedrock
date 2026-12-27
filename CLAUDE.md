@@ -2,8 +2,8 @@
 
 A fresh Bedrock port of the Java mod Alex's Mobs (1.22.9 for 1.20.1), **generated** from the mod jar by the
 converter in `tools/converter/`. Do not hand-edit `addon/`: change the converter (or `tools/converter/mobs.js`)
-and rebuild. Current version: 2.1.1 (`tools/converter/pack.json` holds the version and the pack UUIDs).
-Achievement-friendly: `product_type: addon`, stable `@minecraft/server` 2.4.0, no experiments, `pbr` capability.
+and rebuild. Current version: 2.1.2 (`tools/converter/pack.json` holds the version and the pack UUIDs).
+Achievement-friendly: `product_type: addon`, stable `@minecraft/server` 2.12.0 (min engine 1.26.70), no experiments, `pbr` capability.
 
 ## Layout
 - `addon/BP`, `addon/RP` — the generated packs (namespace `alexsmobs:`, folders `*/alexsmobs/`).

@@ -3,14 +3,14 @@
   "version": [
     2,
     1,
-    1
+    2
   ],
   "min_engine_version": [
     1,
-    21,
-    90
+    26,
+    70
   ],
-  "script_api": "2.4.0",
+  "script_api": "2.12.0",
   "uuid": {
     "bp": "8a5cb6b0-5bac-4ffa-96ca-46d9fce9b761",
     "bp_data": "a3ad7205-f92e-4d43-b265-76165accb0ad",

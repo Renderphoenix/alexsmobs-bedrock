@@ -27,7 +27,7 @@ reads the mod's compiled model code, so every model and texture mapping is the o
   **32 blocks** (purpur planks set, bison fur, banana slug slime, rainbow glass, eggs that hatch, …).
 - **571 original sounds** and **17 languages** taken from the mod's translations.
 
-No experimental toggles are needed (stable Script API 2.4.0, achievement-friendly).
+No experimental toggles are needed (stable Script API 2.12.0, Minecraft Bedrock 1.26.70 or newer, achievement-friendly).
 
 ## Install
 

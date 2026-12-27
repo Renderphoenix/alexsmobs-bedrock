@@ -137,7 +137,7 @@ module.exports = function deep({ errors, warns, json, of, rel, C }) {
   }
 
   // ---- vanilla item ids used by loot / recipes / entities must exist in Bedrock (checked against ids found in the vanilla samples)
-  const VI = new Set(require('./vanilla_items.json').concat(['minecraft:cod', 'minecraft:tropical_fish', 'minecraft:salmon', 'minecraft:pufferfish', 'minecraft:bee_nest', 'minecraft:deadbush', 'minecraft:nether_star', 'minecraft:chorus_flower', 'minecraft:melon_slice', 'minecraft:spore_blossom', 'minecraft:magma', 'minecraft:magma_block', 'minecraft:shroomlight']));
+  const VI = new Set(require('./vanilla_items.json').concat(['minecraft:cod', 'minecraft:tropical_fish', 'minecraft:salmon', 'minecraft:pufferfish', 'minecraft:bee_nest', 'minecraft:deadbush', 'minecraft:nether_star', 'minecraft:chorus_flower', 'minecraft:melon_slice', 'minecraft:spore_blossom', 'minecraft:magma', 'minecraft:shroomlight']));
   const checkId = (where, id) => { if (typeof id === 'string' && id.startsWith('minecraft:') && !VI.has(id)) warnOnce(`${where}: item ${id} not found in the vanilla samples (check the Bedrock id)`); };
   for (const [f, j] of of(path.join(C.BP, 'loot_tables'))) rec(j, o => { if (o.name) checkId(rel(f), o.name); });
   for (const [f, j] of of(path.join(C.BP, 'recipes'))) rec(j, o => { if (o.item) checkId(rel(f), o.item); if (typeof o.input === 'string') checkId(rel(f), o.input); if (typeof o.output === 'string') checkId(rel(f), o.output); });

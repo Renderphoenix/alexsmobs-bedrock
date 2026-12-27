@@ -12,7 +12,7 @@ const META_FILE = path.join(__dirname, 'pack.json');
 function meta() {
   if (fs.existsSync(META_FILE)) return JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
   const m = {
-    name: "Alex's Mobs 2", version: [2, 0, 0], min_engine_version: [1, 21, 90], script_api: '2.4.0',
+    name: "Alex's Mobs 2", version: [2, 0, 0], min_engine_version: [1, 26, 70], script_api: '2.12.0',
     uuid: { bp: crypto.randomUUID(), bp_data: crypto.randomUUID(), bp_script: crypto.randomUUID(), rp: crypto.randomUUID(), rp_res: crypto.randomUUID() },
   };
   fs.writeFileSync(META_FILE, JSON.stringify(m, null, 2) + '\n');
